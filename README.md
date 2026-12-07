@@ -112,19 +112,7 @@ Este repositorio incluye:
 
 ## Estado del proyecto
 
-Proyecto funcional.
-
-Actualmente la infraestructura cuenta con monitoreo operativo mediante Zabbix y todos los servidores implementados se encuentran funcionando correctamente.
-
----
-
-## Próximas mejoras
-
-* Implementar VPN para acceso remoto seguro.
-* Incorporar un servidor de copias de seguridad.
-* Integrar Grafana para visualización avanzada de métricas.
-* Implementar Docker para nuevos servicios.
-* Automatizar tareas administrativas mediante scripts.
+Proyecto finalizado. La infraestructura completa funcionó con los seis servidores en operación y monitoreo activo mediante Zabbix; las capturas de este repositorio son la evidencia de cada servicio.
 
 ---
 

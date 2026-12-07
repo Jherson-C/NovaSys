@@ -519,45 +519,8 @@ Pruebas realizadas:
 
 ---
 
-# 11. Futuras mejoras
-
-Aunque la infraestructura implementada cumple con los objetivos planteados, existen diferentes mejoras que podrían incorporarse para acercarla aún más a un entorno empresarial real.
-
-## Mejoras de seguridad
-
-- Implementación de certificados SSL mediante una autoridad certificadora interna.
-- Configuración de VPN para acceso remoto seguro.
-- Implementación de políticas de contraseña más avanzadas.
-- Configuración de auditoría de eventos en Windows Server.
-
-## Mejoras de infraestructura
-
-- Implementación de un segundo controlador de dominio para alta disponibilidad.
-- Configuración de RAID en servidores de almacenamiento.
-- Implementación de copias de seguridad automatizadas.
-- Separación de redes mediante VLAN.
-
-## Mejoras de monitoreo
-
-- Agregar monitoreo de todos los servidores de la infraestructura.
-- Configurar alertas por correo electrónico.
-- Crear paneles personalizados en Zabbix.
-- Implementar monitoreo de servicios específicos.
-
-## Nuevos servicios posibles
-
-- Implementación de un servidor de correo.
-- Configuración de un servidor FTP/SFTP.
-- Implementación de contenedores mediante Docker.
-- Implementación de una plataforma de gestión de logs.
-- Automatización de tareas administrativas mediante scripts.
-
----
-
 # Conclusión de la documentación
 
 El laboratorio **NovaSys Lab** representa una infraestructura empresarial virtual funcional que integra servicios esenciales utilizados en organizaciones reales.
 
 La implementación permitió aplicar conceptos de administración de servidores, redes, seguridad, almacenamiento y monitoreo, logrando una arquitectura donde cada servicio cumple una función específica dentro del entorno.
-
-El proyecto puede continuar evolucionando mediante la incorporación de nuevos servicios y mejoras orientadas a disponibilidad, seguridad y automatización.
