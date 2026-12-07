@@ -10,7 +10,7 @@
 
 El proyecto integra diferentes servicios de administración, seguridad, almacenamiento, publicación web y monitoreo, utilizando máquinas virtuales con sistemas operativos Windows Server y Linux.
 
-La infraestructura fue desarrollada con el objetivo de aplicar los conocimientos adquiridos durante el curso de Administración de Servidores y complementarlos mediante la implementación de tecnologías adicionales como **pfSense**, **Apache**, **PostgreSQL** y **Zabbix**.
+La infraestructura fue desarrollada con el objetivo de aplicar los conocimientos adquiridos durante el curso de Administración de Servidores y complementarlos mediante la implementación de tecnologías adicionales como **pfSense**, **Nginx**, **PostgreSQL** y **Zabbix**.
 
 El laboratorio permite comprender la interacción entre diferentes servicios empresariales y la importancia de una correcta administración de servidores dentro de una red corporativa.
 
@@ -29,7 +29,7 @@ Implementar una infraestructura empresarial virtual funcional que integre servic
 - Implementar el servicio DNS para la resolución de nombres dentro del dominio.
 - Administrar usuarios y equipos mediante Directivas de Grupo (GPO).
 - Implementar un servidor de archivos con SMB y permisos NTFS.
-- Crear un servidor web utilizando Apache y HTTPS.
+- Crear un servidor web utilizando Nginx y HTTPS.
 - Implementar una plataforma de monitoreo mediante Zabbix.
 - Centralizar la administración y supervisión de los equipos de la infraestructura.
 
@@ -49,7 +49,7 @@ La arquitectura implementada está compuesta por:
 | DC01   | Controlador de dominio, Active Directory y DNS    |
 | CLTO01 | Equipo cliente perteneciente al dominio           |
 | FS01   | Servidor de archivos mediante SMB y permisos NTFS |
-| WEB01  | Servidor web Apache con HTTPS                     |
+| WEB01  | Servidor web Nginx con HTTPS                     |
 | MON01  | Servidor de monitoreo mediante Zabbix             |
 
 ---
@@ -74,7 +74,7 @@ El diseño general de la red es el siguiente:
     |              |              |        |        |
   DC01           FS01          WEB01    MON01   CLTO01
  Windows       Windows        Ubuntu   Ubuntu  Windows
- Server        Server         Apache   Zabbix  Cliente
+ Server        Server         Nginx    Zabbix  Cliente
  AD + DNS      SMB           HTTPS     Monitor Dominio
 ```
 
@@ -99,7 +99,7 @@ La infraestructura utiliza direccionamiento IP estático para los servidores pri
 | DC01   | 10.10.10.10  | Windows Server    | Active Directory y DNS |
 | CLTO01 | 10.10.10.101  | Windows Cliente   | Equipo del dominio     |
 | FS01   | 10.10.10.20  | Windows Server    | Servidor de archivos   |
-| WEB01  | 10.10.10.30  | Ubuntu Server     | Apache + HTTPS         |
+| WEB01  | 10.10.10.30  | Ubuntu Server     | Nginx + HTTPS         |
 | MON01  | 10.10.10.40  | Ubuntu Server     | Zabbix Monitoring      |
 
 ---
@@ -114,7 +114,7 @@ A continuación se detallan las máquinas virtuales utilizadas para la implement
 | DC01   | Windows Server    |  6  |  4  |      80GB      | Controlador de dominio, Active Directory y DNS |
 | CLTO01 | Windows Cliente   |  4  |  2  |      60GB      | Estación de trabajo del usuario                |
 | FS01   | Windows Server    |  4  |  2  |    60/100GB    | Servidor de archivos SMB                       |
-| WEB01  | Ubuntu Server     |  2  |  2  |      40GB      | Servidor web Apache + HTTPS                    |
+| WEB01  | Ubuntu Server     |  2  |  2  |      40GB      | Servidor web Nginx + HTTPS                    |
 | MON01  | Ubuntu Server     |  4  |  2  |      30GB      | Servidor de monitoreo Zabbix                   |
 
 > Los recursos asignados pueden variar según la disponibilidad del equipo físico utilizado para ejecutar el entorno virtual.
@@ -155,7 +155,7 @@ La consola de pfSense muestra la correcta instalación del firewall FW01 y la co
 - LAN configurada con la red interna 10.10.10.0/24.
 - Dirección IP del Gateway interno: 10.10.10.1.
 
-![Configuración inicial de pfSense](../capturas/01-pfsense-consola.png)
+![Configuración inicial de pfSense](../Capturas/01-pfsense-consola.png)
 ![Dashboard 1](../Capturas/02-pfsense-dashboard.png)
 ![Dashboard 2](../Capturas/03-pfsense-dashboard.png)
 ![DHCP](../Capturas/04-pfsense-dhcp.png)
@@ -187,11 +187,11 @@ DC01 es el servidor encargado de administrar la identidad de los usuarios y equi
 
 DC01 fue configurado como controlador de dominio mediante Active Directory Domain Services, incorporando servicios de autenticación, resolución de nombres DNS y administración centralizada mediante GPO.
 
-![Active Directory](../capturas/06-active-directory.png)
+![Active Directory](../Capturas/06-active-directory.png)
 
-![DNS](../capturas/07-dns.png)
+![DNS](../Capturas/07-dns.png)
 
-![GPO](../capturas/08-gpo.png)
+![GPO](../Capturas/08-gpo.png)
 
 ---
 
@@ -219,11 +219,11 @@ CLTO01 permitió comprobar que los usuarios podían acceder a los recursos autor
 
 CLTO01 fue unido al dominio empresarial para validar la autenticación centralizada mediante Active Directory.
 
-![Equipo unido al dominio](../capturas/09-clto01-dominio.png)
+![Equipo unido al dominio](../Capturas/09-clto01-dominio.png)
 
 El inicio de sesión fue realizado utilizando usuarios administrados desde Active Directory.
 
-![Usuario del dominio](../capturas/10-clto01-usuario.png)
+![Usuario del dominio](../Capturas/10-clto01-usuario.png)
 
 ---
 
@@ -267,15 +267,15 @@ Los permisos fueron asignados a grupos y no directamente a usuarios, permitiendo
 
 FS01 fue configurado como servidor de archivos utilizando SMB y permisos NTFS integrados con Active Directory.
 
-![Carpetas compartidas FS01](../capturas/11-fs01-carpetas-compartidas.png)
+![Carpetas compartidas FS01](../Capturas/11-fs01-carpetas-compartidas.png)
 
 Los permisos fueron administrados mediante grupos de seguridad para controlar el acceso a los recursos.
 
-![Permisos NTFS](../capturas/12-fs01-permisos-ntfs.png)
+![Permisos NTFS](../Capturas/12-fs01-permisos-ntfs.png)
 
 Finalmente se realizaron pruebas desde CLTO01 para verificar que cada usuario únicamente pudiera acceder a los recursos autorizados.
 
-![Prueba de acceso](../capturas/13-fs01-prueba-acceso.png)
+![Prueba de acceso](../Capturas/13-fs01-prueba-acceso.png)
 
 ---
 
@@ -305,11 +305,11 @@ WEB01 es el servidor encargado de alojar y publicar contenido web dentro de la i
 
 El servicio Nginx fue verificado mediante el estado del servicio dentro del servidor WEB01.
 
-![Estado del servicio Nginx](../capturas/14-web01-nginx.png)
+![Estado del servicio Nginx](../Capturas/14-web01-nginx.png)
 
 Finalmente, se comprobó el acceso mediante HTTPS utilizando el certificado SSL/TLS configurado en el servidor.
 
-![Certificado HTTPS](../capturas/15-web01-https-certificado.png)
+![Certificado HTTPS](../Capturas/15-web01-https-certificado.png)
 
 La implementación de HTTPS permitió establecer una comunicación cifrada entre los usuarios y el servidor web, mejorando la seguridad de la comunicación y reduciendo advertencias de conexión insegura en el navegador.
 ---
@@ -329,7 +329,7 @@ Su objetivo es recopilar información del estado de los equipos y mostrar métri
 - Zabbix Server.
 - Zabbix Frontend.
 - PostgreSQL.
-- Apache HTTP Server.
+- Nginx.
 - PHP.
 - Zabbix Agent 2.
 
@@ -353,15 +353,15 @@ La comunicación permitió visualizar métricas del sistema operativo Windows ut
 
 La interfaz web de Zabbix fue configurada correctamente para la administración del sistema de monitoreo.
 
-![Inicio de sesión Zabbix](../capturas/16-mon01-zabbix-login.png)
+![Inicio de sesión Zabbix](../Capturas/16-mon01-zabbix-login.png)
 
 El dashboard principal permite visualizar el estado general de la infraestructura monitoreada.
 
-![Dashboard Zabbix](../capturas/17-mon01-dashboard.png)
+![Dashboard Zabbix](../Capturas/17-mon01-dashboard.png)
 
 El servidor DC01 fue integrado mediante Zabbix Agent 2, permitiendo la recopilación de métricas del sistema operativo.
 
-![DC01 monitorizado](../capturas/18-mon01-dc01-monitorizado.png)
+![DC01 monitorizado](../Capturas/18-mon01-dc01-monitorizado.png)
 
 ---
 
@@ -378,7 +378,7 @@ La infraestructura implementada integra diferentes servicios orientados a la adm
 | Políticas administrativas | DC01     | GPO                | Configuración centralizada de equipos y usuarios                   |
 | Servidor de archivos      | FS01     | SMB                | Compartición de recursos dentro de la red empresarial              |
 | Control de acceso         | FS01     | NTFS               | Administración de permisos sobre archivos y carpetas               |
-| Servidor web              | WEB01    | Apache HTTP Server | Publicación de contenido web                                       |
+| Servidor web              | WEB01    | Nginx | Publicación de contenido web                                       |
 | Lenguaje web              | WEB01    | HTML               | Desarrollo de la página web alojada                                |
 | Seguridad web             | WEB01    | SSL/TLS - HTTPS    | Cifrado de comunicación entre cliente y servidor                   |
 | Base de datos             | MON01    | PostgreSQL         | Almacenamiento de información utilizada por Zabbix                 |
@@ -498,7 +498,7 @@ Pruebas realizadas:
 
 - Acceso mediante navegador web.
 - Carga correcta de la página HTML.
-- Funcionamiento del servidor Apache.
+- Funcionamiento del servidor Nginx.
 - Acceso mediante HTTPS.
 - Validación del certificado SSL/TLS.
 

@@ -6,7 +6,7 @@
 
 # Objetivo
 
-Diseñar e implementar una infraestructura empresarial virtual con el propósito de aplicar los conocimientos adquiridos durante el curso de Administración de Servidores y ampliar dichos conocimientos mediante la integración de tecnologías no abordadas en clase, como **pfSense**, **Apache**, **PostgreSQL**, **Ubuntu Server** y **Zabbix** para el monitoreo centralizado de la infraestructura.
+Diseñar e implementar una infraestructura empresarial virtual con el propósito de aplicar los conocimientos adquiridos durante el curso de Administración de Servidores y ampliar dichos conocimientos mediante la integración de tecnologías no abordadas en clase, como **pfSense**, **Nginx**, **PostgreSQL**, **Ubuntu Server** y **Zabbix** para el monitoreo centralizado de la infraestructura.
 
 ---
 
@@ -168,7 +168,7 @@ Las actividades desarrolladas fueron:
 
 - Configuración de una dirección IP estática.
 - Verificación de la conectividad con los demás equipos de la infraestructura.
-- Instalación del servidor web **Apache HTTP Server**.
+- Instalación del servidor web **Nginx**.
 - Configuración del servicio para iniciar automáticamente con el sistema.
 - Publicación de una página web desarrollada en **HTML**.
 - Implementación de un certificado SSL para habilitar el acceso mediante **HTTPS**.
@@ -180,7 +180,7 @@ Como parte de la configuración de seguridad, se implementó un certificado digi
 Como prueba de funcionamiento, se realizaron accesos al servidor utilizando los protocolos **HTTP** y **HTTPS**, comprobando que:
 
 - La página HTML era cargada correctamente.
-- El servidor Apache respondía correctamente a las solicitudes.
+- El servidor Nginx respondía correctamente a las solicitudes.
 - La conexión HTTPS funcionaba mediante el certificado configurado.
 
 La implementación de **WEB01** permitió disponer de un servidor dedicado para el alojamiento de contenido web dentro de la infraestructura empresarial, incorporando mecanismos básicos de seguridad para proteger la comunicación entre el cliente y el servidor.
@@ -207,7 +207,7 @@ Se realizaron las siguientes actividades:
 - Creación del usuario de base de datos con los permisos correspondientes.
 - Instalación del servidor **Zabbix Server**.
 - Instalación del frontend web de Zabbix.
-- Instalación y configuración de **Apache HTTP Server**.
+- Instalación y configuración de **Nginx**.
 - Instalación de **PHP** y sus módulos requeridos por Zabbix.
 
 ---
@@ -283,7 +283,7 @@ La integración de los diferentes servidores permitió comprender el funcionamie
 
 La implementación de **Active Directory** permitió centralizar la administración de usuarios y equipos, mientras que el servidor de archivos **FS01** permitió controlar el acceso a la información mediante grupos y permisos **NTFS**.
 
-Asimismo, el servidor web **WEB01** permitió implementar un servicio de publicación de contenido mediante **Apache**, incorporando conexiones seguras mediante **HTTPS**.
+Asimismo, el servidor web **WEB01** permitió implementar un servicio de publicación de contenido mediante **Nginx**, incorporando conexiones seguras mediante **HTTPS**.
 
 Finalmente, la implementación del servidor de monitoreo **MON01** mediante **Zabbix** permitió supervisar el estado de los servidores de la infraestructura, recopilar métricas de funcionamiento y centralizar la información desde una interfaz web.
 
@@ -302,7 +302,7 @@ Entre los principales aprendizajes obtenidos se encuentran:
 - Aplicación de políticas de grupo (**GPO**) para la gestión centralizada de equipos.
 - Implementación de un servidor de archivos mediante **SMB** y permisos **NTFS**.
 - Administración de permisos mediante grupos de Active Directory.
-- Instalación y configuración de un servidor web **Apache**.
+- Instalación y configuración de un servidor web **Nginx**.
 - Implementación de conexiones seguras mediante **HTTPS**.
 - Instalación y configuración de **PostgreSQL** como gestor de base de datos.
 - Implementación de **Zabbix** como plataforma de monitoreo de infraestructura.
